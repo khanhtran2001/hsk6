@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSK 6 mỗi ngày</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HSK 6"><meta name="robots" content="noindex">
+<meta name="claude:search" content="A daily HSK 6 Chinese vocabulary app in Vietnamese with all 1,777 Level 6 words. A study plan counts down to a March 1 goal. The learner flips flashcards on an FSRS spaced-repetition schedule, answers multiple-choice and fill-in-the-blank questions, and writes characters stroke by stroke. Warm paper, dark blue ink and red practice squares. Similar to Anki or Bunpro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1e6d2,#17212e);--ink:light-dark(#1f2f45,#f0e5d1);--soft:light-dark(#565c64,#b9b2a3);--card:light-dark(#fdf9f0,#212e3e);--line:light-dark(#dccdb1,#3d4d61);--red:light-dark(#b03722,#f09a80);--btn:light-dark(#1f3f63,#cfdcdc);--btnink:light-dark(#fff8ea,#17212e);--ok:light-dark(#2f6640,#97cda0);--okbg:light-dark(#dfead3,#243d35);--nobg:light-dark(#f6dccf,#472f2d);--grid:light-dark(#e2ae9f,#6d4a48);--zh:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Literata,Georgia,serif;overflow-x:clip}
+main{max-width:620px;margin:auto;min-height:100vh;padding:22px 16px 32px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:34px;line-height:1.1;margin:0;outline:0}h2{font-size:21px;line-height:1.3;margin:0;outline:0}p{margin:0}
+.zh{font-family:var(--zh)}.soft{color:var(--soft)}.sm{font-size:15px}
+button{font:inherit;color:inherit;border:0;border-radius:16px;min-height:52px;padding:12px 18px;cursor:pointer;background:var(--card)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.main{background:var(--btn);color:var(--btnink);font-weight:700;font-size:19px;min-height:64px;width:100%}
+.main small,.sec small{display:block;font-weight:400;font-size:15px}
+.sec{width:100%;font-weight:600;min-height:60px}
+.link{background:none;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px}
+.card{background:var(--card);border-radius:22px;padding:22px 18px;display:grid;gap:12px;text-align:center}
+.sq{display:flex;justify-content:center}
+.sq b{font:500 clamp(58px,19vw,112px)/1 var(--zh);width:1.42em;height:1.42em;display:grid;place-items:center;border:2px solid var(--red);margin-left:-2px;background:linear-gradient(var(--grid),var(--grid)) 50%/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 50%/100% 1px no-repeat}
+.sq.s b{font-size:clamp(44px,13vw,68px)}
+.pin{font-size:22px;color:var(--red);font-weight:600}
+.vi{font-size:22px;font-weight:700;line-height:1.3}
+.sen{font-size:21px;line-height:1.7}.sen mark{background:none;color:var(--red);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.les{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.les button{text-align:left;display:grid;gap:4px;padding:16px;align-content:start}
+.les .zh{font-size:24px;color:var(--red)}.les b{line-height:1.25}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--red)}
+.top{display:flex;gap:14px;align-items:center}
+.opt{display:grid;gap:10px}
+.opt button{text-align:left;border:2px solid transparent;font-size:18px;width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.opt .zh{font-size:25px}.opt small{font-weight:700;font-size:15px;flex:none;font-family:Literata,Georgia,serif}
+.opt .good{border-color:var(--ok);background:var(--okbg)}.opt .good small{color:var(--ok)}
+.opt .bad{border-color:var(--red);background:var(--nobg)}.opt .bad small{color:var(--red)}
+.opt button:disabled{color:inherit;cursor:default}
+.fb{background:var(--card);border-radius:22px;padding:18px;display:grid;gap:12px}
+.fb h2{color:var(--red)}.fb.ok h2{color:var(--ok)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--line);text-align:left}
+.row:first-child{border:0}.row .zh{font-size:26px;grid-row:span 2;min-width:2.3em}
+.push{margin-top:auto}
+.plan{display:grid;gap:8px;text-align:left;width:100%}.plan div:not(.bar){display:flex;justify-content:space-between;gap:10px}.plan .bar,.les .bar{display:block}
+.all summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:19px}
+textarea{width:100%;min-height:96px;font:16px/1.4 monospace;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:10px;overflow-wrap:anywhere}a{color:inherit}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.four button{padding:8px 2px;font-weight:700;min-height:64px}.four small{display:block;font-weight:400;font-size:14px}
+.cnt{display:flex;gap:18px;justify-content:center;font-size:15px}.cnt b{font-size:19px}.cnt .on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.nw{color:light-dark(#22588f,#a9cbee)}.ln{color:var(--red)}.rv{color:var(--ok)}
+.again{background:var(--red);color:light-dark(#fff8ea,#17212e)}
+.pads{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pad{width:min(320px,76vw);cursor:crosshair;aspect-ratio:1;margin:auto;border:2px solid var(--red);touch-action:none;background:linear-gradient(var(--grid),var(--grid)) 50%/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 50%/100% 1px no-repeat}
+.pad svg{display:block}
+.go{display:grid;gap:12px}.sec b{font-size:19px}
+</style>
+</head>
+<body>
+<main id="app"><p>Đang mở…</p></main>
+<script src="hanzi-writer.min.js"></script><!-- Hanzi Writer 3.7.3, MIT -->
+<script src="fsrs.js"></script><!-- ts-fsrs 5.4.2, MIT -->
+<script>
+(async()=>{
+/* words.json: w từ, p pinyin, h Hán Việt, m nghĩa, s câu, e nghĩa câu, l ngôn ngữ của nghĩa câu, c từ loại, k 3 cách viết sai. Từ thông dụng đứng trước. */
+const app=document.getElementById('app'), KEY='hsk6demo.v1', GROUP=36;
+let W;
+try{const r=await fetch('words.json');if(!r.ok)throw 0;W=await r.json()}
+catch(e){app.innerHTML='<h1>Chưa mở được</h1><p>Hãy kiểm tra mạng rồi thử lại.</p><button class="main" id="re">Thử lại</button>';document.getElementById('re').onclick=()=>location.reload();return}
+const L=[];for(let i=0;i<W.length;i+=GROUP)L.push({k:L.length,vi:`Nhóm ${L.length+1}`,w:W.slice(i,i+GROUP)});
+const BY=new Map(W.map(o=>[o.w,o]));
+
+const day=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+/* ---- lịch ôn: FSRS, thuật toán có sẵn trong Anki ----
+   Mỗi thẻ có độ bền trí nhớ (stability) và độ khó (difficulty).
+   Ngày ôn là lúc xác suất còn nhớ giảm xuống RETENTION. */
+const RETENTION=.9, MIN=6e4, AHEAD=20*MIN, SESSION_NEW=12, SESSION_DUE=40;
+const localDay=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5);
+const GOAL=localDay(2027,3,1), NEW_UNTIL=localDay(2027,2,18); // xong từ mới 18/2, sau đó chỉ ôn đến 1/3
+const F=new FSRS.FSRS(FSRS.generatorParameters({request_retention:RETENTION,enable_fuzz:true,enable_short_term:true,learning_steps:['1m','10m'],relearning_steps:['10m'],maximum_interval:36500}));
+// Ngày mới bắt đầu lúc 4 giờ sáng, như Anki
+const srsDay=t=>{const d=new Date(+new Date(t)-4*36e5);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+let C={},M={d:0,n:0,x:0};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')C=x}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(KEY+'.day'));if(x&&Number.isFinite(x.n))M=x}catch(e){}
+for(const w in C)if(!BY.has(w))delete C[w];
+for(const w in C){ // chuyển tiến độ của bản cũ (i: số ngày, d: ngày ôn)
+  const c=C[w];
+  if('stability' in c)continue;
+  if(!Number.isFinite(c.i)){delete C[w];continue}
+  const due=new Date(Date.now()+(c.d-day())*864e5), i=Math.max(1,c.i);
+  C[w]={...FSRS.createEmptyCard(due),due:due.toISOString(),stability:i,difficulty:5,scheduled_days:i,reps:1,state:2,last_review:new Date(+due-i*864e5).toISOString()};
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(C));localStorage.setItem(KEY+'.day',JSON.stringify(M))}catch(e){}};
+const unseen=()=>W.filter(o=>!C[o.w]);
+// Số từ mới mỗi ngày tự chia lại theo số ngày còn lại, nên nghỉ một ngày thì các ngày sau tăng nhẹ
+const quota=t=>{const n=unseen().length,left=t<=NEW_UNTIL?NEW_UNTIL-t+1:Math.max(1,GOAL-t);return t<GOAL?Math.ceil(n/left):Math.min(n,20)};
+const meta=()=>{const t=srsDay(Date.now());if(M.d!==t||!Number.isFinite(M.q)){const n=M.d===t?M.n:0;M={d:t,n,x:0,q:quota(t)+n}}return M};
+const newLeft=()=>Math.max(0,meta().q+M.x*SESSION_NEW-M.n);
+const isLearn=c=>c&&(c.state===1||c.state===3);
+const isDue=c=>c&&(isLearn(c)?+new Date(c.due)<=Date.now()+AHEAD:srsDay(c.due)<=srsDay(Date.now()));
+// Làm sai ở phần bài tập: đưa thẻ về lịch hôm nay, không đổi độ bền
+const recall=w=>{const c=C[w];if(c&&!isLearn(c)&&+new Date(c.due)>Date.now()){c.due=new Date().toISOString();save()}};
+const span=ms=>{const m=ms/MIN;if(m<60)return`${Math.max(1,Math.round(m))} phút`;if(m<1440)return`${Math.round(m/60)} giờ`;const d=Math.round(m/1440);return d<30?`${d} ngày`:d<365?`${(d/30.4).toFixed(1).replace('.0','').replace('.',',')} tháng`:`${(d/365).toFixed(1).replace('.0','').replace('.',',')} năm`};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=h=>{app.innerHTML=h;scrollTo(0,0);const t=app.querySelector('h1,h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}};
+const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+const sq=(w,s='')=>`<div class="sq ${s}" lang="zh-CN">${[...w].map(c=>`<b>${c}</b>`).join('')}</div>`;
+const sen=o=>`<p class="sen zh" lang="zh-CN">${o.s.replace(o.w,`<mark>${o.w}</mark>`)}</p><p class="soft"${o.l==='en'?' lang="en"':''}>${o.e}</p>`;
+const hv=o=>`<p class="soft">Hán Việt: <b>${o.h}</b></p>`;
+const met=l=>l.w.filter(o=>C[o.w]).length;
+const bar=p=>`<div class="top"><button class="link" id="out">Thoát</button><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div>`;
+
+/* ---- trang chính ---- */
+const due=()=>W.filter(o=>isDue(C[o.w]));
+// bài tập lấy từ các từ đã gặp mà trí nhớ còn yếu nhất
+const pool=()=>{const g=W.filter(o=>C[o.w]);return g.length>=10?g.sort((a,b)=>C[a.w].stability-C[b.w].stability).slice(0,60):W.slice(0,12)};
+const risk=o=>isLearn(C[o.w])?-1:F.get_retrievability({...C[o.w],due:new Date(C[o.w].due),last_review:new Date(C[o.w].last_review)},new Date(),false);
+const batch=()=>{const d=due().sort((a,b)=>risk(a)-risk(b));return{d,f:unseen().slice(0,newLeft())}};
+function start(){
+  let {d,f}=batch();
+  if(!d.length&&!f.length){if(!unseen().length)return;meta().x++;save();f=batch().f}
+  cards([...d.slice(0,SESSION_DUE),...f.slice(0,SESSION_NEW)]);
+}
+function install(){
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return'';
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),and=/Android/.test(navigator.userAgent);if(!ios&&!and)return'';
+  const first=!Object.keys(C).length;
+  return`<details class="card all" style="text-align:left" ${first?'open':''}><summary>Đưa app ra màn hình chính</summary><p>${ios?'Mở trang này bằng <b>Safari</b>, bấm nút <b>Chia sẻ</b>, chọn <b>Thêm vào MH chính</b>.':'Mở trang này bằng <b>Chrome</b>, bấm <b>⋮</b>, chọn <b>Thêm vào màn hình chính</b>.'} ${first?'Làm việc này trước khi học, rồi luôn mở app từ biểu tượng mới.':'Nếu app mới mở ra trống, hãy sao lưu ở đây rồi khôi phục ở đó.'}</p></details>`;
+}
+function home(){
+  const {d,f}=batch(), left=unseen(), more=!d.length&&!f.length, o=d[0]||left[0]||W[0], t=srsDay(Date.now()), m=meta(), days=GOAL-t, seen=W.length-left.length;
+  const sess=Math.max(Math.ceil(d.length/SESSION_DUE),Math.ceil(f.length/SESSION_NEW)), all=m.q+m.x*SESSION_NEW, p=Math.min(100,100*M.n/Math.max(1,all));
+  show(`<h1>HSK 6 mỗi ngày</h1>
+  ${install()}
+  <div class="card">${sq(o.w)}
+    <div id="plan" class="plan"><div><span>Từ mới hôm nay</span><b>${M.n} / ${all}</b></div><span class="bar"><i style="width:${p}%"></i></span>
+    <div><span>${days>0?`Mục tiêu 1/3, còn ${days} ngày`:'Đã qua mốc 1/3'}</span><b>${seen.toLocaleString('vi')} / ${W.length.toLocaleString('vi')} từ</b></div><span class="bar"><i style="width:${100*seen/W.length}%"></i></span></div></div>
+  <div class="go">
+  <button class="main" id="c" ${more&&!left.length?'disabled':''}>${more?'Hôm nay đã xong':M.n||d.length?'Học tiếp':'Bắt đầu học'}<small>${more?(left.length?`Học thêm ${Math.min(SESSION_NEW,left.length)} từ mới`:nextDue()):`${d.length} từ cần ôn, ${f.length} từ mới, còn ${sess} phiên`}</small></button>
+  <button class="sec" id="e"><b>Trắc nghiệm và đục lỗ</b><small class="soft">10 câu về những từ dễ quên nhất</small></button>
+  <button class="sec" id="v"><b>Viết tay</b><small class="soft">Nhìn pinyin và nghĩa, viết bằng chuột hoặc ngón tay</small></button></div>
+  <details class="all"><summary>Xem tất cả ${W.length.toLocaleString('vi')} từ</summary><div class="les">${L.map(l=>`<button data-k="${l.k}"><b>${l.vi}</b><span class="zh" lang="zh-CN">${l.w.slice(0,2).map(o=>o.w).join(' ')}</span><span class="soft sm">Đã gặp ${met(l)} / ${l.w.length} từ</span><span class="bar"><i style="width:${100*met(l)/l.w.length}%"></i></span></button>`).join('')}</div></details>
+  <p class="soft sm"><button class="link" id="bk">Sao lưu tiến độ</button><br>Từ thông dụng được học trước. Nghĩa tiếng Việt và âm Hán Việt do AI viết, chưa có giáo viên kiểm tra. Đa số câu ví dụ có nghĩa tiếng Anh. <button class="link" id="src">Nguồn dữ liệu</button></p>`);
+  on('c',start); on('e',()=>drill(pool())); on('v',()=>writing(pool())); on('bk',backup); on('src',sources);
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>lesson(L[b.dataset.k]));
+}
+function sources(){
+  show(`<h1>Nguồn dữ liệu</h1><div class="card" style="text-align:left"><p>Danh sách từ: đề cương HSK 3.0 (11/2025), lấy từ <a href="https://github.com/drkameleon/complete-hsk-vocabulary">complete-hsk-vocabulary</a> và <a href="https://github.com/harukicoder/hsk30">hsk30</a> (MIT).</p><p>Đa số câu ví dụ: <a href="https://github.com/no7z/hsk-sentences-audio">hsk-sentences-audio</a> (CC BY-SA 4.0). Pinyin: CC-CEDICT (CC BY-SA 4.0). File words.json dùng giấy phép CC BY-SA 4.0.</p><p>Lịch ôn: <a href="https://github.com/open-spaced-repetition/ts-fsrs">ts-fsrs</a> (MIT). Viết tay: <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT), nét chữ từ <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (Arphic Public License).</p></div><button class="main" id="ok">Về trang chính</button>`);
+  on('ok',home);
+}
+function backup(){
+  const code=JSON.stringify({v:1,C,M});
+  show(`<h1>Sao lưu</h1><p>Tiến độ chỉ nằm trên máy này. Mỗi tuần nên sao chép một lần và gửi cho chính mình.</p>
+  <div class="card" style="text-align:left"><h2>Lưu một bản</h2><textarea id="o" readonly aria-label="Tiến độ"></textarea><button class="main" id="cp">Sao chép tiến độ</button><p id="cm" aria-live="polite"></p></div>
+  <div class="card" style="text-align:left"><h2>Khôi phục</h2><p>Dán bản đã lưu vào đây. Nó sẽ thay tiến độ trên máy này.</p><textarea id="i" aria-label="Dán bản đã lưu"></textarea><button class="sec" id="rs" style="background:var(--bg)">Khôi phục</button><p id="rm" aria-live="polite"></p></div><button class="link" id="ok">Về trang chính</button>`);
+  const T=document.getElementById('o');T.value=code;on('ok',home);
+  on('cp',async()=>{const m=document.getElementById('cm');try{await navigator.clipboard.writeText(code);m.textContent='Đã sao chép.'}catch(e){T.focus();T.select();m.textContent='Giữ vào phần chữ đang chọn rồi bấm Sao chép.'}});
+  let armed='';on('rs',()=>{const v=document.getElementById('i').value.trim(),m=document.getElementById('rm');let x=null;try{x=JSON.parse(v)}catch(e){}
+    const okc=x&&x.v===1&&x.C&&typeof x.C==='object'&&x.M&&Object.entries(x.C).every(([w,c])=>BY.has(w)&&c&&Number.isFinite(c.stability)&&Number.isFinite(c.difficulty)&&[1,2,3].includes(c.state)&&!isNaN(new Date(c.due))&&!isNaN(new Date(c.last_review)));
+    if(!okc){m.textContent='Bản này chưa đủ hoặc không đúng. Hãy sao chép lại toàn bộ.';return}
+    if(armed!==v){armed=v;m.textContent=`Bản này có ${Object.keys(x.C).length} từ. Bấm lần nữa để thay tiến độ trên máy.`;return}
+    C=x.C;M=Number.isFinite(x.M.n)?x.M:{d:0,n:0,x:0};save();home()});
+}
+
+const nextDue=()=>{const t=Math.min(...Object.values(C).map(c=>+new Date(c.due)));return Number.isFinite(t)?`Thẻ tiếp theo sau ${span(Math.max(MIN,t-Date.now()))}`:''};
+function lesson(l){
+  const todo=[...l.w.filter(o=>isDue(C[o.w])),...l.w.filter(o=>!C[o.w])];
+  show(`<button class="link" id="out" style="align-self:start">Quay lại</button><h1>${l.vi}</h1>
+  <div class="go"><button class="main" id="c" ${todo.length?"":"disabled"}>Thẻ từ vựng<small>${todo.length?`${todo.length} thẻ`:"Chưa thẻ nào đến lịch"}</small></button><div class="two"><button class="sec" id="e">Trắc nghiệm và đục lỗ</button><button class="sec" id="v">Viết tay</button></div></div>
+  <div class="card">${l.w.map(o=>`<div class="row"><span class="zh" lang="zh-CN">${o.w}</span><span><span style="color:var(--red)">${o.p}</span> <span class="soft sm">${o.h}</span></span><b>${o.m}</b>${C[o.w]?`<span></span><span class="soft sm">${isDue(C[o.w])?'Ôn hôm nay':`Ôn sau ${span(new Date(C[o.w].due)-Date.now())}`}</span>`:''}</div>`).join('')}</div>`);
+  on('out',home); on('c',()=>cards(todo.slice(0,SESSION_DUE))); on('e',()=>drill(l.w)); on('v',()=>writing(l.w));
+}
+
+/* ---- thẻ kiểu Anki: trước là từ, sau là pinyin và nghĩa ---- */
+function cards(list){
+  const all=[...list], fresh=list.filter(o=>!C[o.w]); let rest=list.filter(o=>C[o.w]&&!isLearn(C[o.w])), learn=list.filter(o=>isLearn(C[o.w])), undo=null;
+  rest=mix(rest); const n=all.length;
+  const by=(a,b)=>new Date(C[a.w].due)-new Date(C[b.w].due);
+  // Thứ tự như Anki: thẻ đang học đã đến giờ, rồi thẻ ôn xen thẻ mới, cuối cùng là thẻ đang học còn vài phút
+  const every=Math.max(1,Math.round(rest.length/Math.max(1,fresh.length)));let k=0;
+  const pick=()=>{
+    learn.sort(by);
+    if(learn[0]&&new Date(C[learn[0].w].due)<=Date.now())return[learn.shift(),'l'];
+    if(rest.length&&(!fresh.length||k%(every+1)<every)){k++;return[rest.shift(),'r']}
+    if(fresh.length){k++;return[fresh.shift(),'n']}
+    if(learn.length)return[learn.shift(),'l'];
+    return null;
+  };
+  const next=(force)=>{
+    const got=force||pick();
+    if(!got){const t=srsDay(Date.now())+1,m=W.filter(o=>C[o.w]&&srsDay(C[o.w].due)===t).length;const z=batch();return finish(`Đã xong ${n} thẻ. ${z.d.length||z.f.length?`Hôm nay còn ${z.d.length} từ cần ôn và ${z.f.length} từ mới.`:`Hôm nay xong rồi! Ngày mai có ${m} thẻ cần ôn.`}`,all,z.d.length||z.f.length)}
+    const [o,kind]=got, c0=C[o.w], left={n:fresh.length+(kind==='n'),l:learn.length+(kind==='l'),r:rest.length+(kind==='r')}, p=1-(left.n+left.l+left.r)/n;
+    const head=`${bar(Math.max(0,p))}<div class="cnt"><span class="nw ${kind==='n'?'on':''}">Mới <b>${left.n}</b></span><span class="ln ${kind==='l'?'on':''}">Đang học <b>${left.l}</b></span><span class="rv ${kind==='r'?'on':''}">Ôn <b>${left.r}</b></span></div>`;
+    const back=undo?'<button class="link" id="un">Hoàn tác thẻ trước</button>':'';
+    const wire=()=>{on('out',home);on('un',()=>{const u=undo;undo=null;put(o,kind);if(u.kind==='n'){M=u.M;delete C[u.o.w]}else C[u.o.w]=u.c;learn=learn.filter(x=>x!==u.o);save();next([u.o,u.kind])})};
+    show(`${head}<button class="card" id="f" style="padding-block:56px" aria-label="${o.w}, chạm để lật thẻ">${sq(o.w)}</button>${back}<button class="main push" id="f2">Lật thẻ</button>`);
+    wire();
+    const flip=()=>{
+      const now=new Date(), s=F.repeat(c0?{...c0,due:new Date(c0.due),last_review:c0.last_review?new Date(c0.last_review):undefined}:FSRS.createEmptyCard(now),now);
+      show(`${head}<div class="card">${sq(o.w)}<p class="pin">${o.p}</p><p class="vi">${o.m}</p>${hv(o)}${sen(o)}</div>${back}
+      <div class="four push">${['Quên','Khó','Nhớ','Dễ'].map((t,i)=>`<button ${i?'':'class="again"'} data-g="${i+1}">${t}<small>${span(s[i+1].card.due-now)}</small></button>`).join('')}</div>`);
+      wire();
+      app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
+        undo={o,kind,c:c0,M:{...meta()}};
+        if(kind==='n')M.n++;
+        C[o.w]=JSON.parse(JSON.stringify(s[b.dataset.g].card));save();
+        if(isLearn(C[o.w]))learn.push(o);
+        next();
+      });
+    };
+    on('f',flip);on('f2',flip);
+  };
+  const put=(o,kind)=>kind==='n'?fresh.unshift(o):kind==='r'?rest.unshift(o):learn.push(o);
+  next();
+}
+
+/* ---- câu hỏi trắc nghiệm ---- */
+const T=['āáǎà','ēéěè','īíǐì','ōóǒò','ūúǔù','ǖǘǚǜ'];
+// Đáp án pinyin sai: cùng âm, khác thanh điệu
+function tones(p){
+  const at=[...p].map((c,i)=>[i,T.find(t=>t.includes(c)),c]).filter(x=>x[1]), out=new Set();
+  while(out.size<3){const a=[...p];for(const [i,t] of (Math.random()<.5?at:[at[Math.floor(Math.random()*at.length)]]))a[i]=t[Math.floor(Math.random()*4)];const s=a.join('');if(s!==p)out.add(s)}
+  return[...out];
+}
+// đáp án sai: cùng độ dài và từ loại, không chung chữ, không chung nghĩa
+const near=o=>{const g=new Set(o.m.split(/[;,] */)),ok=mix(W.filter(x=>x!==o&&![...x.w].some(c=>o.w.includes(c))&&!x.m.split(/[;,] */).some(t=>g.has(t)))),
+  a=ok.filter(x=>x.w.length===o.w.length&&x.c===o.c),r=[],seen=new Set();
+  for(const x of [...a,...ok.filter(x=>x.w.length===o.w.length),...ok]){if(r.length===3)break;if(!seen.has(x.m)){seen.add(x.m);r.push(x)}}return r};
+const Q={
+ k:o=>({t:'Cách viết nào đúng?',h:`<p class="pin">${o.p}</p><p class="vi">${o.m}</p>`,a:o.w,o:o.k,zh:1}),
+ m:o=>({t:'Từ này nghĩa là gì?',h:sq(o.w,'s'),a:o.m,o:near(o).slice(0,3).map(x=>x.m)}),
+ z:o=>({t:'Từ nào có nghĩa này?',h:`<p class="vi">${o.m}</p>`,a:o.w,o:near(o).slice(0,3).map(x=>x.w),zh:1}),
+ p:o=>({t:'Pinyin nào đúng?',h:sq(o.w,'s'),a:o.p,o:tones(o.p)}),
+ s:o=>({t:'Điền từ nào vào chỗ trống?',h:`<p class="sen zh" lang="zh-CN">${o.s.replace(o.w,'＿＿＿')}</p><p class="soft">${o.e}</p>`,a:o.w,o:near(o).slice(0,3).map(x=>x.w),zh:1})};
+function ask(o,type,pct,end){
+  const q=Q[type](o), op=mix([q.a,...q.o]);
+  show(`${bar(pct)}<h2>${q.t}</h2><div class="card">${q.h}</div>
+  <div class="opt">${op.map((x,i)=>`<button data-i="${i}"><span ${q.zh?'class="zh" lang="zh-CN"':''}>${x}</span></button>`).join('')}</div><div id="fb" aria-live="polite"></div>`);
+  on('out',home);
+  const bs=[...app.querySelectorAll('.opt button')];
+  bs.forEach(b=>b.onclick=()=>{
+    const ok=op[b.dataset.i]===q.a;
+    bs.forEach(x=>{x.disabled=true;const g=op[x.dataset.i]===q.a;if(g||x===b){x.classList.add(g?'good':'bad');x.insertAdjacentHTML('beforeend',`<small>${g?'Đáp án đúng':'Bạn chọn'}</small>`)}});
+    const f=document.getElementById('fb');
+    f.innerHTML=`<div class="fb ${ok?'ok':''}"><h2>${ok?'Đúng rồi!':'Chưa đúng, lát nữa gặp lại nhé.'}</h2>
+      <p><span class="zh" style="font-size:24px" lang="zh-CN">${o.w}</span> <span style="color:var(--red)">${o.p}</span>, <b>${o.m}</b></p>${hv(o)}${type==='s'?'':sen(o)}
+      <button class="main" id="b">Tiếp tục</button></div>`;
+    if(!ok)recall(o.w);
+    on('b',()=>end(ok)); f.scrollIntoView({block:'end'});
+  });
+}
+
+/* ---- trắc nghiệm và đục lỗ ---- */
+function run(q,n,label,list){
+  let done=0,right=0;const seen=new Set();
+  const next=()=>{
+    if(!q.length)return finish(`Đúng ngay lần đầu ${right} / ${n} ${label}`,list);
+    const [o,t]=q.shift(),id=o.w+t,go=ok=>{if(ok){done++;if(!seen.has(id))right++}else{seen.add(id);q.push([o,t])}next()};
+    t==='w'?write(o,done/n,go):ask(o,t,done/n,go);
+  };
+  next();
+}
+function drill(from){
+  // mỗi câu lấy từ ít được hỏi nhất mà chưa gặp dạng này
+  const a=mix(from).slice(0,40).map(o=>({o,t:[]}));
+  const u=mix(['m','m','z','p','p','k','k','s','s','s']).map(x=>{const c=a.filter(y=>!y.t.includes(x)&&(x!=='p'||/[^a-z' ]/i.test(y.o.p.replace(/ü/g,'u')))).sort((p,q)=>p.t.length-q.t.length)[0];c.t.push(x);return[c.o,x]});
+  run(u,u.length,'câu',[...new Set(u.map(x=>x[0]))]);
+}
+
+/* ---- viết tay: cho pinyin và nghĩa, viết từng nét bằng chuột hoặc ngón tay ---- */
+const ST=new Map(), got=new Map();
+const part=n=>{if(!got.has(n))got.set(n,fetch(`strokes/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>x.forEach(y=>ST.set(y.c,y))).catch(e=>{got.delete(n);throw e}));return got.get(n)};
+const strokes=ws=>Promise.all([...new Set([...ws.join('')].map(c=>c.codePointAt(0)%48))].map(part));
+async function writing(from){
+  let can=!!self.HanziWriter; const a=mix(from).slice(0,5);
+  if(can)try{await strokes(a.map(o=>o.w))}catch(e){can=false}
+  const q=a.map(o=>[o,can?'w':'k']); // không tải được nét chữ thì hỏi chọn chữ
+  run(q,q.length,'từ',a);
+}
+function write(o,pct,end){
+  const cs=[...o.w];let i=0,miss=0,peek=false;
+  const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;app.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+  const draw=()=>{
+    show(`${bar(pct)}<h2>Viết từ này</h2><div class="card"><p class="pin">${o.p}</p><p class="vi">${o.m}</p>${hv(o)}
+      <p class="soft sm" id="n">Chữ ${i+1} / ${cs.length}${i?`, đã viết <span class="zh" lang="zh-CN" style="font-size:22px">${cs.slice(0,i).join('')}</span>`:''}</p><div class="pad" id="pad" role="img" aria-label="Ô viết chữ"></div>
+      <p class="soft sm" id="tip" aria-live="polite">Giữ chuột hoặc dùng ngón tay để viết, đúng thứ tự nét.</p></div><button class="sec push" id="hint">Xem mẫu</button>`);
+    on('out',home);
+    const pad=document.getElementById('pad'),sz=pad.clientWidth,ink=css('--ink'),red=css('--red');
+    const w=HanziWriter.create(pad,cs[i],{width:sz,height:sz,padding:sz*.07,showCharacter:false,showOutline:false,strokeColor:ink,outlineColor:css('--line'),drawingColor:ink,highlightColor:red,drawingWidth:sz/14,showHintAfterMisses:2,charDataLoader:c=>ST.get(c)});
+    const tip=t=>{const e=document.getElementById('tip');if(e)e.textContent=t};
+    const quiz=()=>w.quiz({onMistake:d=>{miss++;tip(d.mistakesOnStroke>1?'Nét cần viết đang được tô đỏ.':'Chưa đúng nét này, thử lại nhé.')},onCorrectStroke:d=>tip(d.strokesRemaining?`Còn ${d.strokesRemaining} nét`:'Xong chữ này'),
+      onComplete:()=>{i++;if(i<cs.length)setTimeout(()=>{if(pad.isConnected)draw()},700);else setTimeout(()=>{if(pad.isConnected)result()},700)}});
+    quiz();
+    on('hint',async()=>{peek=true;const b=document.getElementById('hint');b.disabled=true;w.cancelQuiz();tip('Xem thứ tự nét, rồi tự viết lại.');await w.animateCharacter();await new Promise(r=>setTimeout(r,500));if(!pad.isConnected)return;await w.hideCharacter();b.disabled=false;quiz()});
+  };
+  const result=()=>{
+    const ok=!peek&&miss<=cs.length*2;
+    show(`${bar(pct)}<h2>${ok?'Viết đúng rồi!':'Viết lại lần nữa sau nhé.'}</h2><div class="card">${sq(o.w)}<p class="pin">${o.p}</p><p class="vi">${o.m}</p>${sen(o)}<p class="soft">${miss?`Số nét sai: ${miss}`:'Không sai nét nào'}${peek?', có xem mẫu':''}</p></div><button class="main push" id="b">Tiếp tục</button>`);
+    on('out',home);on('b',()=>end(ok));
+  };
+  draw();
+}
+function finish(msg,list,again){
+  show(`<h1>Xong rồi!</h1><p>${msg}</p><div class="card">${list.map(o=>`<div class="row"><span class="zh" lang="zh-CN">${o.w}</span><span style="color:var(--red)">${o.p}</span><b>${o.m}</b></div>`).join('')}</div>${again?'<button class="main" id="ag">Học phiên tiếp theo</button><button class="sec" id="ok">Về trang chính</button>':'<button class="main" id="ok">Về trang chính</button>'}`);
+  on('ok',home);on('ag',start);
+}
+home();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('e')&&document.getElementById('plan'))home()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+})();
+</script>
+</body>
+</html>
